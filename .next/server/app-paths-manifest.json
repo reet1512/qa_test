@@ -1,0 +1,4 @@
+{
+  "/api/analyze-gdd/route": "app/api/analyze-gdd/route.js",
+  "/page": "app/page.js"
+}

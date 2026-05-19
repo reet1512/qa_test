@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic QA Orchestrator</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AGENTIC QA ORCHESTRATOR — FULL PLATFORM STYLESHEET
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080D1A;
+  --bg2:#0A1020;
+  --card:#0F1A2E;
+  --card2:#111D33;
+  --border:#1A2740;
+  --border2:#1E3050;
+  --accent:#3B82F6;
+  --accent2:#6366F1;
+  --violet:#8B5CF6;
+  --teal:#14B8A6;
+  --success:#10B981;
+  --warn:#F59E0B;
+  --danger:#EF4444;
+  --pink:#EC4899;
+  --text:#E8EEFF;
+  --text2:#8BA3C7;
+  --text3:#4A6484;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+  --display:'Syne',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;overflow-x:hidden;min-height:100vh}
+button{font-family:var(--sans);cursor:pointer;border:none;outline:none}
+input,select{font-family:var(--sans);outline:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,26,0.82);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;height:54px;
+  display:flex;align-items:center;gap:16px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;min-width:170px}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;
+  background:linear-gradient(135deg,#2563EB,#4F46E5);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:800;font-size:14px;color:#fff;flex-shrink:0;
+}
+.nav-name{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-0.02em}
+.nav-center{flex:1;display:flex;justify-content:center}
+.project-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:5px 16px;font-size:12px;color:var(--text2);cursor:pointer;
+  transition:border-color .2s;
+}
+.project-pill:hover{border-color:var(--border2)}
+.project-dot{width:6px;height:6px;border-radius:50%;background:var(--success)}
+.nav-right{display:flex;align-items:center;gap:8px;min-width:170px;justify-content:flex-end}
+.env-sel{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:5px 10px;font-size:11px;color:var(--text2);cursor:pointer;transition:.2s;
+}
+.env-sel:hover{border-color:var(--accent);color:var(--text)}
+.icon-btn{
+  width:32px;height:32px;border-radius:7px;border:1px solid var(--border);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;font-size:14px;
+}
+.icon-btn:hover{border-color:var(--border2)}
+.notif-dot{position:relative}
+.notif-dot::after{
+  content:'';position:absolute;top:5px;right:5px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--warn);border:1.5px solid var(--bg);
+}
+.avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#6366F1,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--display);
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.12em;
+  color:var(--text3);text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── HERO ── */
+.hero{
+  padding:70px 40px 56px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:900px;height:500px;
+  background:radial-gradient(ellipse at center,rgba(59,130,246,0.13) 0%,rgba(99,102,241,0.07) 40%,transparent 70%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);
+  border-radius:20px;padding:5px 14px;font-size:11px;color:#93C5FD;
+  margin-bottom:22px;letter-spacing:0.06em;font-family:var(--mono);
+}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:#3B82F6;animation:pulse2 1.8s ease-in-out infinite}
+.hero h1{
+  font-family:var(--display);font-size:clamp(34px,5vw,58px);
+  font-weight:800;letter-spacing:-0.03em;
+  background:linear-gradient(135deg,#E8EEFF 0%,#93C5FD 45%,#A78BFA 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.1;margin-bottom:18px;
+}
+.hero-sub{color:var(--text2);font-size:16px;max-width:580px;margin:0 auto 38px;line-height:1.65;font-weight:300}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;
+  border-radius:9px;padding:12px 26px;font-size:13px;font-weight:500;
+  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px;border:none;
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(59,130,246,0.3)}
+.btn-secondary{
+  background:var(--card);border:1px solid var(--border2);color:var(--text2);
+  border-radius:9px;padding:12px 26px;font-size:13px;font-weight:500;
+  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+
+/* ── UPLOAD ── */
+.section{padding:0 28px 32px}
+.upload-zone{
+  border:1.5px dashed var(--border2);border-radius:14px;
+  padding:44px;text-align:center;cursor:pointer;
+  background:rgba(59,130,246,0.02);transition:.3s;position:relative;
+}
+.upload-zone:hover{border-color:var(--accent);background:rgba(59,130,246,0.05)}
+.upload-zone.dragging{border-color:var(--accent);background:rgba(59,130,246,0.08);border-style:solid}
+.upload-icon{font-size:34px;margin-bottom:14px;opacity:0.65}
+.upload-zone h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.upload-zone p{color:var(--text3);font-size:12px}
+.upload-types{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.type-pill{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;padding:3px 10px;font-size:10px;color:var(--text3);font-family:var(--mono);
+}
+
+/* ── PIPELINE ── */
+.pipeline-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:26px;overflow:hidden;
+}
+.pipeline-stages{display:flex;align-items:center;overflow-x:auto;padding-bottom:4px}
+.pipe-stage{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:105px;position:relative;cursor:pointer}
+.pipe-connector{height:2px;flex:1;min-width:16px;background:linear-gradient(90deg,var(--border2),var(--border));margin-bottom:20px;transition:.5s}
+.pipe-connector.done{background:linear-gradient(90deg,var(--success),var(--teal))}
+.pipe-node{
+  width:46px;height:46px;border-radius:12px;border:1.5px solid var(--border2);background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;transition:.3s;
+}
+.pipe-node.done{border-color:var(--success);background:rgba(16,185,129,0.1)}
+.pipe-node.active{border-color:var(--accent);background:rgba(59,130,246,0.12);animation:glow-node 1.5s ease-in-out infinite}
+.pipe-node.active::after{content:'';position:absolute;inset:-5px;border-radius:15px;border:1px solid rgba(59,130,246,0.3);animation:glow-ring 1.5s ease-in-out infinite}
+.pipe-label{font-size:10px;color:var(--text3);text-align:center;font-weight:500}
+.pipe-pct{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:500;margin-top:-2px}
+.pipe-status{font-size:9px;color:var(--text3);font-family:var(--mono);padding:2px 7px;border-radius:4px;background:var(--bg);border:1px solid var(--border);margin-top:2px}
+.pipe-status.done-s{color:var(--success);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08)}
+.pipe-status.active-s{color:var(--accent);border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08)}
+
+/* ── LOG FEED ── */
+.log-card{background:#070C18;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.log-header{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--card)}
+.log-dots{display:flex;gap:6px}
+.log-dot{width:10px;height:10px;border-radius:50%}
+.log-title{font-family:var(--mono);font-size:11px;color:var(--text3);flex:1;letter-spacing:0.05em}
+.log-live{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--success)}
+.log-live-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse2 1s infinite}
+.log-body{height:290px;overflow-y:auto;padding:16px 20px;font-family:var(--mono);font-size:12px;line-height:1.85}
+.log-line{display:flex;gap:8px;align-items:flex-start;opacity:0;animation:log-appear .3s ease forwards}
+.log-time{color:var(--text3);min-width:58px;font-size:10px;padding-top:1px}
+.log-icon.ok{color:var(--success)}
+.log-icon.warn{color:var(--warn)}
+.log-icon.info{color:var(--accent)}
+.log-icon.err{color:var(--danger)}
+.log-text{color:var(--text2);flex:1}
+.log-text.ok{color:#6EE7B7}
+.log-text.warn{color:#FCD34D}
+.log-text.info{color:#93C5FD}
+
+/* ── GRID LAYOUTS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-section{padding:0 28px 30px}
+
+/* ── SYSTEM CARDS ── */
+.sys-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:18px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;
+}
+.sys-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad,linear-gradient(90deg,var(--accent),var(--violet)))}
+.sys-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.sys-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sys-icon{width:38px;height:38px;border-radius:9px;background:var(--icon-bg);border:1px solid var(--icon-border);display:flex;align-items:center;justify-content:center;font-size:18px}
+.sys-name{font-weight:600;font-size:13px;font-family:var(--display)}
+.sys-desc{color:var(--text3);font-size:10px;margin-top:1px}
+.sys-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.sys-metric{background:var(--bg2);border-radius:7px;padding:9px 10px}
+.sys-metric-label{font-size:9px;color:var(--text3);margin-bottom:3px;font-family:var(--mono)}
+.sys-metric-val{font-size:16px;font-weight:700;font-family:var(--display)}
+.risk-hi{color:var(--danger)}.risk-med{color:var(--warn)}.risk-lo{color:var(--success)}
+.coverage-bar{height:4px;background:var(--border);border-radius:2px;margin-top:12px;overflow:hidden}
+.coverage-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:2px;transition:width 1s ease}
+.deps-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.dep-tag{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:4px;padding:2px 7px;font-size:9px;color:#C4B5FD;font-family:var(--mono)}
+
+/* ── PANEL CARD ── */
+.panel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.panel-title{font-family:var(--display);font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.count-badge{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:2px 8px;font-size:11px;font-family:var(--mono);color:var(--text3)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:1px}
+.tab{padding:8px 16px;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── QA TESTS ── */
+.scrollable{max-height:430px;overflow-y:auto;padding-right:4px}
+.qa-test-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:5px;background:var(--bg2);border:1px solid var(--border);transition:.2s;cursor:pointer}
+.qa-test-item:hover{border-color:var(--border2)}
+.qa-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px}
+.qa-check.done{background:var(--success);border-color:var(--success);color:#fff}
+.qa-check.active{border-color:var(--accent);background:rgba(59,130,246,0.15)}
+.qa-test-name{flex:1;font-size:12px;color:var(--text2)}
+.qa-badge{font-size:9px;font-family:var(--mono);padding:2px 9px;border-radius:10px}
+.qa-badge.high{background:rgba(239,68,68,0.12);color:#FCA5A5;border:1px solid rgba(239,68,68,0.25)}
+.qa-badge.med{background:rgba(245,158,11,0.12);color:#FCD34D;border:1px solid rgba(245,158,11,0.25)}
+.qa-badge.low{background:rgba(16,185,129,0.12);color:#6EE7B7;border:1px solid rgba(16,185,129,0.25)}
+
+/* ── JIRA CARDS ── */
+.jira-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;transition:.25s;cursor:pointer}
+.jira-card:hover{border-color:var(--border2)}
+.jira-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.jira-id{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600}
+.jira-sev{font-size:9px;font-family:var(--mono);padding:3px 9px;border-radius:10px}
+.sev-critical{background:rgba(239,68,68,0.15);color:#FCA5A5;border:1px solid rgba(239,68,68,0.3)}
+.sev-high{background:rgba(245,158,11,0.15);color:#FCD34D;border:1px solid rgba(245,158,11,0.3)}
+.sev-med{background:rgba(59,130,246,0.15);color:#93C5FD;border:1px solid rgba(59,130,246,0.3)}
+.jira-title{font-weight:600;font-size:13px;margin-bottom:10px;line-height:1.4;font-family:var(--display)}
+.jira-meta{display:flex;gap:16px;flex-wrap:wrap}
+.jira-meta-item{display:flex;flex-direction:column;gap:2px}
+.jira-meta-label{font-size:9px;color:var(--text3);font-family:var(--mono)}
+.jira-meta-val{font-size:12px;color:var(--text2)}
+.confidence-bar{display:flex;align-items:center;gap:8px}
+.conf-pct{font-family:var(--mono);font-size:12px;color:var(--teal);font-weight:500}
+.conf-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:2px}
+.jira-actions{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.jira-btn{padding:6px 14px;border-radius:7px;font-size:11px;font-weight:500;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.jira-btn.primary{background:var(--accent);color:#fff}
+.jira-btn.primary:hover{background:#2563EB}
+.jira-btn.ghost{background:var(--bg2);border:1px solid var(--border);color:var(--text2)}
+.jira-btn.ghost:hover{border-color:var(--border2);color:var(--text)}
+
+/* ── AGENTS ── */
+.agent-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:.25s}
+.agent-card:hover{border-color:var(--border2)}
+.agent-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.agent-avatar{width:40px;height:40px;border-radius:10px;background:var(--av-bg);border:1px solid var(--av-border);display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;flex-shrink:0}
+.agent-status-dot{position:absolute;bottom:-2px;right:-2px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--card)}
+.agent-status-dot.active{background:var(--success);animation:pulse2 1.5s infinite}
+.agent-status-dot.busy{background:var(--warn)}
+.agent-status-dot.idle{background:var(--border2)}
+.agent-name{font-weight:600;font-size:13px;font-family:var(--display)}
+.agent-role{font-size:10px;color:var(--text3);margin-top:1px}
+.agent-task{background:var(--bg2);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--text2);margin-bottom:10px;border-left:2px solid var(--accent)}
+.agent-task-label{font-size:9px;color:var(--text3);font-family:var(--mono);margin-bottom:3px}
+.agent-health{display:flex;align-items:center;gap:8px}
+.agent-health-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.health-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--success),var(--teal))}
+.health-pct{font-family:var(--mono);font-size:10px;color:var(--text3)}
+.exec-badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:4px}
+.exec-badge.running{background:rgba(59,130,246,0.1);color:#93C5FD;border:1px solid rgba(59,130,246,0.25)}
+.exec-badge.idle{background:var(--bg);color:var(--text3);border:1px solid var(--border)}
+.exec-badge.scanning{background:rgba(245,158,11,0.1);color:#FCD34D;border:1px solid rgba(245,158,11,0.25)}
+
+/* ── DEPLOYMENT ── */
+.deploy-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+.deploy-score{display:flex;align-items:center;gap:28px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--border)}
+.score-ring-wrap{position:relative;width:110px;height:110px;flex-shrink:0}
+.score-ring{transform:rotate(-90deg)}
+.score-ring-bg{fill:none;stroke:var(--border2);stroke-width:7}
+.score-ring-fill{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.6s ease}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-family:var(--display);font-size:28px;font-weight:800}
+.score-lbl{font-size:9px;color:var(--text3);font-family:var(--mono)}
+.score-info{flex:1}
+.score-info h3{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:5px}
+.score-info p{color:var(--text2);font-size:12px;line-height:1.55;max-width:360px}
+.deploy-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.deploy-metric{background:var(--bg2);border-radius:9px;padding:13px 15px;border:1px solid var(--border)}
+.deploy-metric-l{font-size:10px;color:var(--text3);margin-bottom:5px;font-family:var(--mono)}
+.deploy-metric-v{font-size:22px;font-weight:700;font-family:var(--display)}
+.rec-box{background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:15px 18px;margin-bottom:20px}
+.rec-label{font-size:9px;color:#93C5FD;font-family:var(--mono);margin-bottom:5px}
+.rec-text{color:var(--text2);font-size:13px;line-height:1.55}
+.deploy-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-deploy{padding:11px 22px;border-radius:9px;font-size:12px;font-weight:500;transition:.2s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none}
+.btn-deploy.export{background:var(--card2);border:1px solid var(--border2);color:var(--text2)}
+.btn-deploy.export:hover{border-color:var(--accent);color:var(--text)}
+.btn-deploy.approve{background:linear-gradient(135deg,#059669,#10B981);color:#fff}
+.btn-deploy.approve:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(16,185,129,0.3)}
+
+/* ── DIVIDER ── */
+.section-divider{
+  margin:8px 28px 32px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+/* ─────────────────────────────────────────────────────
+   AI DEBUG SECTION
+   ───────────────────────────────────────────────────── */
+.dbg-root{padding:0 28px 32px;display:flex;flex-direction:column;gap:16px}
+.dbg-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 20px}
+.dbg-title{display:flex;align-items:center;gap:10px}
+.dbg-title-icon{width:36px;height:36px;border-radius:9px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);display:flex;align-items:center;justify-content:center;font-size:17px}
+.dbg-title h2{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-0.02em}
+.dbg-title p{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.dbg-status-row{display:flex;align-items:center;gap:10px}
+.dbg-live-pill{display:flex;align-items:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:20px;padding:5px 12px;font-size:10px;color:#6EE7B7;font-family:var(--mono)}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pdot 1.2s ease-in-out infinite}
+.dbg-btn{padding:6px 14px;border-radius:7px;font-size:11px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:.18s;border:1px solid var(--border2);background:var(--card2);color:var(--text2)}
+.dbg-btn:hover{border-color:var(--accent);color:var(--text)}
+.dbg-btn.danger{border-color:rgba(239,68,68,0.35);color:#FCA5A5;background:rgba(239,68,68,0.08)}
+.dbg-btn.danger:hover{background:rgba(239,68,68,0.15)}
+.dbg-btn.btn-primary-sm{background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;border:none}
+.dbg-btn.btn-primary-sm:hover{opacity:.9}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 15px;position:relative;overflow:hidden}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sb-col,var(--accent))}
+.stat-lbl{font-size:9px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;margin-bottom:5px}
+.stat-val{font-size:23px;font-weight:700;font-family:var(--display);line-height:1}
+.stat-delta{font-size:10px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.stat-delta.up{color:#FCA5A5}.stat-delta.down{color:#6EE7B7}
+.dbg-main-grid{display:grid;grid-template-columns:1fr 340px;gap:14px}
+.code-panel{background:#050A14;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.code-panel-hdr{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--card)}
+.file-tabs{display:flex;gap:2px;flex:1;overflow:hidden}
+.file-tab{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:5px;font-size:11px;font-family:var(--mono);color:var(--text3);cursor:pointer;transition:.15s;white-space:nowrap}
+.file-tab.active{background:rgba(59,130,246,0.12);color:#93C5FD;border:1px solid rgba(59,130,246,0.2)}
+.file-tab:not(.active):hover{color:var(--text2)}
+.file-tab-dot{width:6px;height:6px;border-radius:50%}
+.code-body{padding:0;font-family:var(--mono);font-size:12px;line-height:1.78;overflow-x:auto}
+.code-line{display:flex;align-items:stretch;min-height:22px;transition:background .2s}
+.code-line:hover{background:rgba(255,255,255,0.02)}
+.code-line.err-line{background:rgba(239,68,68,0.07);border-left:2px solid var(--danger)}
+.code-line.warn-line{background:rgba(245,158,11,0.06);border-left:2px solid var(--warn)}
+.code-line.highlight{background:rgba(59,130,246,0.06);border-left:2px solid var(--accent)}
+.code-line.fixed-line{background:rgba(16,185,129,0.07);border-left:2px solid var(--success)}
+.ln{min-width:42px;padding:0 10px;text-align:right;color:var(--text3);font-size:11px;user-select:none;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:flex-end;flex-shrink:0}
+.code-line.err-line .ln{color:#FCA5A5}
+.code-line.warn-line .ln{color:#FCD34D}
+.code-line.fixed-line .ln{color:#6EE7B7}
+.lc{padding:0 14px;display:flex;align-items:center;flex:1;white-space:pre}
+.kw{color:#C084FC}.fn{color:#60A5FA}.str{color:#6EE7B7}.num{color:#FB923C}
+.cmt{color:#4A6484;font-style:italic}.var{color:#E8EEFF}.type{color:#F0ABFC}
+.err-squig{border-bottom:1.5px wavy #EF4444;padding-bottom:1px}
+.warn-squig{border-bottom:1.5px wavy #F59E0B;padding-bottom:1px}
+.fix-badge{display:inline-flex;align-items:center;gap:4px;margin-left:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:4px;padding:1px 7px;font-size:9px;color:#6EE7B7;animation:fadeIn .4s ease}
+.dbg-right-col{display:flex;flex-direction:column;gap:12px}
+.issues-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.issues-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+.issues-hdr-title{font-size:12px;font-weight:600;font-family:var(--display);display:flex;align-items:center;gap:7px}
+.issue-count{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:9px;background:rgba(239,68,68,0.12);color:#FCA5A5;border:1px solid rgba(239,68,68,0.25)}
+.issue-item{padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:.15s;display:flex;gap:10px;align-items:flex-start}
+.issue-item:last-child{border-bottom:none}
+.issue-item:hover{background:rgba(255,255,255,0.02)}
+.issue-item.selected{background:rgba(59,130,246,0.06);border-left:2px solid var(--accent)}
+.issue-sev-icon{width:22px;height:22px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px}
+.sev-e{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3)}
+.sev-w{background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3)}
+.sev-f{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3)}
+.issue-code{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:2px}
+.issue-msg{font-size:11px;color:var(--text2);line-height:1.4}
+.issue-meta{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.issue-tag{font-size:9px;font-family:var(--mono);padding:1px 6px;border-radius:3px;background:var(--bg2);border:1px solid var(--border);color:var(--text3)}
+.issue-fix-btn{margin-top:5px;font-size:10px;padding:3px 9px;border-radius:5px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#6EE7B7;cursor:pointer;font-family:var(--sans);transition:.15s}
+.issue-fix-btn:hover{background:rgba(16,185,129,0.2)}
+.issue-fix-btn.fixing{color:var(--text3);border-color:var(--border);background:var(--bg2);cursor:default}
+.issue-fix-btn.fixed{color:#6EE7B7;background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.35)}
+.ai-insight{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ai-insight-hdr{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.ai-avatar{width:26px;height:26px;border-radius:7px;background:rgba(99,102,241,0.2);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;font-size:13px}
+.ai-insight-title{font-size:11px;font-weight:600}
+.ai-insight-sub{font-size:9px;color:var(--text3);font-family:var(--mono)}
+.ai-typing{padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.65;min-height:64px}
+.cursor-blink{display:inline-block;width:7px;height:13px;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:cblink .7s step-end infinite}
+.ai-actions{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.ai-act-btn{padding:5px 11px;border-radius:6px;font-size:10px;font-weight:500;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);cursor:pointer;transition:.15s;font-family:var(--sans)}
+.ai-act-btn:hover{border-color:var(--accent);color:var(--text)}
+.ai-act-btn.apply{background:rgba(99,102,241,0.15);border-color:rgba(99,102,241,0.35);color:#C4B5FD}
+.ai-act-btn.apply:hover{background:rgba(99,102,241,0.25)}
+.call-stack{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.call-stack-hdr{padding:11px 16px;border-bottom:1px solid var(--border);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.stack-item{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text2);transition:.15s;cursor:pointer}
+.stack-item:last-child{border-bottom:none}
+.stack-item:hover{background:rgba(255,255,255,0.02)}
+.stack-item.active-frame{color:#93C5FD;background:rgba(59,130,246,0.05)}
+.stack-num{color:var(--text3);min-width:18px}
+.stack-fn{color:#C084FC}
+.stack-file{color:var(--text3);font-size:9px;margin-left:auto}
+.stack-line-num{color:#FB923C}
+.bottom-bar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.watch-panel,.trace-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.panel-hdr-sm{padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.watch-row{display:flex;align-items:center;padding:7px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px}
+.watch-row:last-child{border-bottom:none}
+.watch-name{color:#C084FC;min-width:115px;flex-shrink:0}
+.watch-val{color:#6EE7B7;flex:1}
+.watch-val.changed{color:#FCD34D;animation:flash .4s ease}
+.watch-type{color:var(--text3);font-size:9px;margin-left:auto}
+.trace-body{padding:8px 0;max-height:130px;overflow-y:auto}
+.trace-entry{padding:4px 14px;font-family:var(--mono);font-size:10px;display:flex;gap:8px;color:var(--text2)}
+.trace-t{color:var(--text3);min-width:54px;font-size:9px}
+.trace-e.err{color:#FCA5A5}.trace-e.warn{color:#FCD34D}.trace-e.ok{color:#6EE7B7}
+
+/* ── FOOTER ── */
+.footer{padding:24px 28px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.footer-left{display:flex;align-items:center;gap:10px}
+.footer-logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:13px;font-weight:700}
+.footer-logo-mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#2563EB,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+.footer-copy{color:var(--text3);font-size:11px}
+.footer-links{display:flex;gap:16px}
+.footer-link{font-size:11px;color:var(--text3);cursor:pointer;transition:.15s}
+.footer-link:hover{color:var(--text2)}
+
+/* ── ANIMATIONS ── */
+@keyframes glow-node{0%,100%{box-shadow:0 0 0 rgba(59,130,246,0)}50%{box-shadow:0 0 18px rgba(59,130,246,0.4)}}
+@keyframes glow-ring{0%,100%{opacity:0;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes log-appear{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+@keyframes cblink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes flash{0%{background:rgba(245,158,11,.22)}100%{background:transparent}}
+@keyframes slideIn{from{opacity:0;transform:translateX(5px)}to{opacity:1;transform:none}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .two-col,.dbg-main-grid{grid-template-columns:1fr}
+  .three-col{grid-template-columns:1fr 1fr}
+  .deploy-score{flex-direction:column;align-items:flex-start}
+  .deploy-metrics{grid-template-columns:1fr 1fr}
+  .bottom-bar{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .three-col{grid-template-columns:1fr}
+  .hero{padding:40px 20px 30px}
+  .navbar{padding:0 16px}
+  .section,.grid-section,.dbg-root{padding-left:16px;padding-right:16px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .nav-center{display:none}
+  .hero h1{font-size:clamp(26px,8vw,38px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-mark">AQ</div>
+    <span class="nav-name">Agentic QA</span>
+  </div>
+  <div class="nav-center">
+    <div class="project-pill">
+      <div class="project-dot"></div>
+      <span>Project Atlas</span>
+      <span style="color:var(--text3);font-size:10px;margin-left:4px">▾</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <input type="password" id="groqApiKey" placeholder="Groq API Key" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:11px;width:200px" title="Enter your Groq API key">
+    <select class="env-sel"> 
+      <option>Production</option>
+      <option>Staging</option>
+      <option>Development</option>
+    </select>
+    <div class="icon-btn notif-dot" title="Notifications">🔔</div>
+    <div class="icon-btn" title="Settings">⚙️</div>
+    <div class="avatar" title="Profile">JD</div>
+  </div>
+</nav>
+
+<!-- Hidden file input for GDD upload -->
+<input type="file" id="fileInput" style="display:none" accept=".pdf,.docx,.txt,.zip" onchange="handleFileSelect(event)">
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">
+    <div class="hero-tag-dot"></div>
+    ORCHESTRATION ENGINE v2.4.1 — ACTIVE
+  </div>
+  <h1>AI-Native QA Orchestration</h1>
+  <p class="hero-sub">Transform GDDs and builds into actionable QA workflows, Jira tickets and deployment intelligence — powered by autonomous agents.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="openFileUpload()">📄 Upload GDD</button>
+    <button class="btn-secondary" onclick="connectGitHub()">⚡ Connect GitHub Repository</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ UPLOAD ═══════════════════════════ -->
+<div class="section">
+  <div class="section-label">Document Ingestion</div>
+  <div class="upload-zone" id="uploadZone"
+    ondragover="event.preventDefault();this.classList.add('dragging')"
+    ondragleave="this.classList.remove('dragging')"
+    ondrop="event.preventDefault();this.classList.remove('dragging');handleFileDrop(event)"
+    onclick="openFileUpload()">
+    <div class="upload-icon">⬆️</div>
+    <h3>Drop your GDD, specification, or build archive here</h3>
+    <p>Or click to browse — PDF, DOCX, GitHub URL, ZIP build supported</p>
+    <div class="upload-types">
+      <span class="type-pill">PDF</span>
+      <span class="type-pill">DOCX</span>
+      <span class="type-pill">GitHub URL</span>
+      <span class="type-pill">ZIP Build</span>
+      <span class="type-pill">Confluence</span>
+      <span class="type-pill">Notion</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PIPELINE ═══════════════════════════ -->
+<div class="section">
+  <div class="section-label">Analysis Pipeline</div>
+  <div class="pipeline-wrap">
+    <div class="pipeline-stages" id="pipelineStages"></div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <span id="pipeStatus" style="font-size:11px;color:var(--text3);font-family:var(--mono)">Awaiting document upload...</span>
+      <span id="pipeOverall" style="font-size:11px;font-family:var(--mono);color:var(--accent)"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ AI LOG FEED ═══════════════════════════ -->
+<div class="section">
+  <div class="section-label">Live AI Operations Feed</div>
+  <div class="log-card">
+    <div class="log-header">
+      <div class="log-dots">
+        <div class="log-dot" style="background:#EF4444"></div>
+        <div class="log-dot" style="background:#F59E0B"></div>
+        <div class="log-dot" style="background:#10B981"></div>
+      </div>
+      <div class="log-title">orchestrator@agentic-qa — AI Operations Feed</div>
+      <div class="log-live"><div class="log-live-dot"></div>LIVE</div>
+    </div>
+    <div class="log-body" id="logBody"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ GAMEPLAY SYSTEMS ═══════════════════════════ -->
+<div class="grid-section">
+  <div class="section-label" style="padding:0 0 14px">Extracted Gameplay Systems</div>
+  <div class="three-col" id="systemsGrid"></div>
+</div>
+
+<!-- ═══════════════════════════ QA + JIRA ═══════════════════════════ -->
+<div class="grid-section">
+  <div class="two-col">
+    <div class="panel-card">
+      <div class="panel-title">🎯 QA Coverage Plan <span class="count-badge">18 tests</span></div>
+      <div class="tabs" id="qaTabs">
+        <div class="tab active" onclick="switchTab(this,'combat')">Combat</div>
+        <div class="tab" onclick="switchTab(this,'inventory')">Inventory</div>
+        <div class="tab" onclick="switchTab(this,'multiplayer')">Multiplayer</div>
+        <div class="tab" onclick="switchTab(this,'ui')">UI/Nav</div>
+      </div>
+      <div class="scrollable" id="qaPlan"></div>
+    </div>
+    <div class="panel-card">
+      <div class="panel-title">🎫 Generated Jira Tasks <span class="count-badge">7 tickets</span></div>
+      <div class="scrollable" id="jiraTickets"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ AGENTS ═══════════════════════════ -->
+<div class="grid-section">
+  <div class="section-label" style="padding:0 0 14px">Autonomous AI Agents</div>
+  <div class="three-col" id="agentsGrid"></div>
+</div>
+
+<!-- ═══════════════════════════ DEPLOYMENT ═══════════════════════════ -->
+<div class="grid-section">
+  <div class="section-label" style="padding:0 0 14px">Deployment Intelligence</div>
+  <div class="deploy-card" id="deployCard"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════ AI DEBUG SECTION ═══════════════════════════ -->
+<div class="section" style="padding-bottom:0">
+  <div class="section-label">AI Real-Time Debugger</div>
+</div>
+<div class="dbg-root">
+
+  <div class="dbg-topbar">
+    <div class="dbg-title">
+      <div class="dbg-title-icon">🐛</div>
+      <div>
+        <h2>AI Debug Agent</h2>
+        <p>atlas-multiplayer.ts — Session #DBG-4471</p>
+      </div>
+    </div>
+    <div class="dbg-status-row">
+      <div class="dbg-live-pill"><div class="pulse-dot"></div>LIVE DEBUG</div>
+      <button class="dbg-btn" onclick="triggerNewBug()">Inject Bug</button>
+      <button class="dbg-btn btn-primary-sm" onclick="fixAllIssues()">Auto-Fix All</button>
+      <button class="dbg-btn danger" id="pauseBtn" onclick="togglePause()">⏸ Pause</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box" style="--sb-col:#EF4444">
+      <div class="stat-lbl">ERRORS</div>
+      <div class="stat-val" id="errCount" style="color:#FCA5A5">3</div>
+      <div class="stat-delta up" id="errDelta">+2 in last 30s</div>
+    </div>
+    <div class="stat-box" style="--sb-col:#F59E0B">
+      <div class="stat-lbl">WARNINGS</div>
+      <div class="stat-val" id="warnCount" style="color:#FCD34D">7</div>
+      <div class="stat-delta" style="color:var(--text3)">stable</div>
+    </div>
+    <div class="stat-box" style="--sb-col:#10B981">
+      <div class="stat-lbl">AUTO-FIXED</div>
+      <div class="stat-val" id="fixedCount" style="color:#6EE7B7">5</div>
+      <div class="stat-delta down">−3 from baseline</div>
+    </div>
+    <div class="stat-box" style="--sb-col:#8B5CF6">
+      <div class="stat-lbl">AI CONFIDENCE</div>
+      <div class="stat-val" id="confVal" style="color:#C4B5FD">94%</div>
+      <div class="stat-delta" style="color:var(--text3)">fix accuracy</div>
+    </div>
+  </div>
+
+  <div class="dbg-main-grid">
+    <div class="code-panel">
+      <div class="code-panel-hdr">
+        <div class="file-tabs">
+          <div class="file-tab active"><div class="file-tab-dot" style="background:#EF4444"></div>atlas-multiplayer.ts</div>
+          <div class="file-tab" onclick="switchCodeFile(this,'sync-manager')"><div class="file-tab-dot" style="background:#F59E0B"></div>sync-manager.ts</div>
+          <div class="file-tab" onclick="switchCodeFile(this,'combat')"><div class="file-tab-dot" style="background:var(--border2)"></div>combat.ts</div>
+        </div>
+        <span style="font-size:10px;color:var(--text3);font-family:var(--mono)">TypeScript</span>
+      </div>
+      <div class="code-body" id="codeBody"></div>
+    </div>
+    <div class="dbg-right-col">
+      <div class="issues-panel">
+        <div class="issues-hdr">
+          <div class="issues-hdr-title">🔴 Live Issues <span class="issue-count" id="issueCountBadge">3 errors</span></div>
+          <span style="font-size:9px;font-family:var(--mono);color:var(--text3)" id="scanStatus">scanning...</span>
+        </div>
+        <div id="issuesList"></div>
+      </div>
+      <div class="ai-insight">
+        <div class="ai-insight-hdr">
+          <div class="ai-avatar">🤖</div>
+          <div>
+            <div class="ai-insight-title">Debug Agent Analysis</div>
+            <div class="ai-insight-sub">REGRESSION QA AGENT — ACTIVE</div>
+          </div>
+        </div>
+        <div class="ai-typing" id="aiInsight"></div>
+        <div class="ai-actions">
+          <button class="ai-act-btn apply" onclick="applyAISuggestion()">✦ Apply Fix</button>
+          <button class="ai-act-btn" onclick="explainMore()">Explain →</button>
+          <button class="ai-act-btn" onclick="openJira()">Create Jira ticket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="call-stack">
+    <div class="call-stack-hdr">
+      <span>📍 Call Stack</span>
+      <span style="font-size:9px;font-family:var(--mono);color:var(--text3)" id="stackStatus">paused at line 47</span>
+    </div>
+    <div id="callStack"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="watch-panel">
+      <div class="panel-hdr-sm">👁 Watch Expressions</div>
+      <div id="watchList"></div>
+    </div>
+    <div class="trace-panel">
+      <div class="panel-hdr-sm">⚡ Runtime Trace</div>
+      <div class="trace-body" id="traceBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="footer">
+  <div class="footer-left">
+    <div class="footer-logo">
+      <div class="footer-logo-mark">AQ</div>
+      Agentic QA
+    </div>
+    <span class="footer-copy" style="color:var(--text3);font-size:11px">Orchestration Engine v2.4.1</span>
+  </div>
+  <div class="footer-links">
+    <span class="footer-link">Documentation</span>
+    <span class="footer-link">API Reference</span>
+    <span class="footer-link">Status</span>
+    <span class="footer-link">Support</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════════ -->
+<script>
+/* ── GROQ AI INTEGRATION ── */
+const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = 'mixtral-8x7b-32768';
+
+function getGroqApiKey() {
+  return document.getElementById('groqApiKey').value;
+}
+
+async function callGroqAPI(userMessage, systemMessage = null) {
+  const apiKey = getGroqApiKey();
+  if (!apiKey) {
+    console.error('Groq API key not set');
+    return null;
+  }
+
+  try {
+    const response = await fetch(GROQ_API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages: [
+          ...(systemMessage ? [{ role: 'system', content: systemMessage }] : []),
+          { role: 'user', content: userMessage }
+        ],
+        temperature: 0.7,
+        max_tokens: 1024,
+      })
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      console.error('Groq API error:', error);
+      return null;
+    }
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+  } catch (error) {
+    console.error('Error calling Groq API:', error);
+    return null;
+  }
+}
+
+async function analyzeGameGDD(gddContent) {
+  const systemMsg = `You are an expert QA orchestrator for game development. Analyze the provided Game Design Document (GDD) and extract:
+1. Core gameplay systems
+2. High-risk areas for testing
+3. Recommended test coverage areas
+4. Potential multiplayer sync issues
+Provide structured JSON response.`;
+
+  return await callGroqAPI(`Analyze this GDD:\n\n${gddContent}`, systemMsg);
+}
+
+async function generateJiraTickets(systemsAnalysis) {
+  const systemMsg = `You are a Jira ticket expert. Generate realistic Jira tickets based on QA analysis. Return as JSON array with fields: id, title, severity, description, system.`;
+  
+  return await callGroqAPI(`Generate Jira tickets for these systems:\n${systemsAnalysis}`, systemMsg);
+}
+
+async function generateQACoverage(gddContent) {
+  const systemMsg = `You are a QA test planning expert for games. Analyze the game design and generate test cases organized by system.
+Return ONLY valid JSON in this exact format with these categories: combat, inventory, multiplayer, ui. 
+Example:
+{
+  "combat": ["Test 1", "Test 2"],
+  "inventory": ["Test 1", "Test 2"],
+  "multiplayer": ["Test 1", "Test 2"],
+  "ui": ["Test 1", "Test 2"]
+}`;
+  
+  const response = await callGroqAPI(`Generate QA test coverage for this game:\n${gddContent}`, systemMsg);
+  console.log('Raw QA Coverage Response:', response);
+  return response;
+}
+
+async function analyzeGitHubRepo(repoUrl) {
+  const systemMsg = `You are a code quality expert. Analyze the GitHub repository and identify QA gaps, risks, and recommendations.`;
+  
+  return await callGroqAPI(`Analyze this repository for QA: ${repoUrl}`, systemMsg);
+}
+
+async function generateDeploymentReport(qaData) {
+  const systemMsg = `You are a deployment readiness expert. Generate a comprehensive deployment readiness report based on QA data.`;
+  
+  return await callGroqAPI(`Generate deployment report:\n${JSON.stringify(qaData)}`, systemMsg);
+}
+
+/* ── DATA ── */
+const STAGES=[
+  {id:'ingest',label:'Doc Ingestion',icon:'📥',dur:1800},
+  {id:'extract',label:'Gameplay Extract',icon:'🎮',dur:2200},
+  {id:'coverage',label:'QA Coverage',icon:'🎯',dur:2000},
+  {id:'jira',label:'Jira Generation',icon:'🎫',dur:1600},
+  {id:'risk',label:'Risk Analysis',icon:'⚠️',dur:1800},
+  {id:'deploy',label:'Deploy Readiness',icon:'🚀',dur:1400},
+];
+
+const LOGS=[
+  {d:200,t:'ok',icon:'✓',txt:'GDD document received — Atlas_v3.2_GDD.pdf (2.4 MB)'},
+  {d:700,t:'info',icon:'→',txt:'Initializing document parser and tokenizer...'},
+  {d:1200,t:'ok',icon:'✓',txt:'PDF parsed — 84 pages, 12 sections identified'},
+  {d:1700,t:'ok',icon:'✓',txt:'Gameplay systems extraction started'},
+  {d:2100,t:'ok',icon:'✓',txt:'Combat System detected — complexity: HIGH'},
+  {d:2400,t:'ok',icon:'✓',txt:'Inventory System detected — complexity: MEDIUM'},
+  {d:2700,t:'ok',icon:'✓',txt:'Crafting System detected — complexity: MEDIUM'},
+  {d:3000,t:'warn',icon:'⚠',txt:'High-risk synchronization dependency found in Multiplayer Combat'},
+  {d:3300,t:'ok',icon:'✓',txt:'Multiplayer Sync layer identified — 3 critical paths'},
+  {d:3600,t:'ok',icon:'✓',txt:'Boss AI behavior trees extracted — 7 states detected'},
+  {d:3900,t:'info',icon:'→',txt:'Generating QA coverage matrix...'},
+  {d:4300,t:'ok',icon:'✓',txt:'Generated 24 QA coverage tasks across 6 systems'},
+  {d:4700,t:'ok',icon:'✓',txt:'Jira ticket GAME-221 created — Multiplayer sync edge cases'},
+  {d:5000,t:'ok',icon:'✓',txt:'Jira ticket GAME-222 created — Inventory duplication exploit'},
+  {d:5300,t:'ok',icon:'✓',txt:'Jira ticket GAME-223 created — Boss AI state machine validation'},
+  {d:5600,t:'warn',icon:'⚠',txt:'Risk score elevated — Multiplayer desync probability 23%'},
+  {d:6000,t:'ok',icon:'✓',txt:'Performance Agent assigned to render pipeline tests'},
+  {d:6400,t:'ok',icon:'✓',txt:'Regression Agent scanning 142 historical test vectors'},
+  {d:6800,t:'info',icon:'→',txt:'Calculating deployment readiness score...'},
+  {d:7200,t:'ok',icon:'✓',txt:'Deployment Readiness: 89% — Risk Level: MEDIUM'},
+  {d:7600,t:'warn',icon:'⚠',txt:'Blocking issue: Multiplayer validation incomplete'},
+  {d:8000,t:'ok',icon:'✓',txt:'QA Orchestration complete — report ready for export'},
+];
+
+const SYSTEMS=[
+  {name:'Combat System',icon:'⚔️',desc:'Hit registration & damage',complexity:87,risk:72,coverage:83,deps:['Physics','Netcode'],grad:'linear-gradient(90deg,#EF4444,#F97316)',iconBg:'rgba(239,68,68,0.12)',iconBorder:'rgba(239,68,68,0.25)'},
+  {name:'Inventory System',icon:'🎒',desc:'Item persistence & storage',complexity:54,risk:48,coverage:91,deps:['SaveSystem','UI'],grad:'linear-gradient(90deg,#F59E0B,#EAB308)',iconBg:'rgba(245,158,11,0.12)',iconBorder:'rgba(245,158,11,0.25)'},
+  {name:'Crafting System',icon:'🔧',desc:'Recipe & resource logic',complexity:61,risk:39,coverage:76,deps:['Inventory'],grad:'linear-gradient(90deg,#10B981,#14B8A6)',iconBg:'rgba(16,185,129,0.12)',iconBorder:'rgba(16,185,129,0.25)'},
+  {name:'Multiplayer Sync',icon:'🌐',desc:'State sync & netcode',complexity:95,risk:88,coverage:58,deps:['Combat','Physics','Auth'],grad:'linear-gradient(90deg,#6366F1,#8B5CF6)',iconBg:'rgba(99,102,241,0.12)',iconBorder:'rgba(99,102,241,0.25)'},
+  {name:'Boss AI',icon:'🤖',desc:'Behavior trees & states',complexity:78,risk:61,coverage:69,deps:['Combat','Nav'],grad:'linear-gradient(90deg,#8B5CF6,#EC4899)',iconBg:'rgba(139,92,246,0.12)',iconBorder:'rgba(139,92,246,0.25)'},
+  {name:'UI Navigation',icon:'🖥️',desc:'Menus & HUD systems',complexity:42,risk:22,coverage:94,deps:['Input'],grad:'linear-gradient(90deg,#3B82F6,#6366F1)',iconBg:'rgba(59,130,246,0.12)',iconBorder:'rgba(59,130,246,0.25)'},
+];
+
+const QA_DATA={
+  combat:[
+    {name:'Hit registration validation',done:true,priority:'high'},
+    {name:'Damage balancing regression tests',done:true,priority:'high'},
+    {name:'Latency synchronization checks',done:false,priority:'critical'},
+    {name:'AOE boundary precision tests',done:false,priority:'med'},
+    {name:'Critical hit calculation accuracy',done:true,priority:'med'},
+    {name:'Status effect stacking edge cases',done:false,priority:'high'},
+  ],
+  inventory:[
+    {name:'Item persistence across sessions',done:true,priority:'high'},
+    {name:'Duplication exploit via drag-drop',done:false,priority:'critical'},
+    {name:'Stack overflow boundary testing',done:true,priority:'med'},
+    {name:'Weight/capacity limit enforcement',done:true,priority:'low'},
+  ],
+  multiplayer:[
+    {name:'State desync under 200ms latency',done:false,priority:'critical'},
+    {name:'Reconnect mid-session integrity',done:false,priority:'high'},
+    {name:'Peer count scalability (8→32)',done:false,priority:'high'},
+    {name:'Packet loss recovery validation',done:false,priority:'med'},
+  ],
+  ui:[
+    {name:'HUD element overlap at 4K res',done:true,priority:'med'},
+    {name:'Menu navigation keyboard flow',done:true,priority:'low'},
+    {name:'Pause menu state persistence',done:true,priority:'low'},
+    {name:'Accessibility contrast audit',done:false,priority:'med'},
+  ],
+};
+
+const JIRA_TICKETS=[
+  {id:'GAME-221',sev:'Critical',sev_cls:'sev-critical',title:'Validate multiplayer synchronization edge cases under high-latency conditions',conf:92,sys:'Multiplayer Combat',agent:'Regression QA Agent',status:'Open'},
+  {id:'GAME-222',sev:'High',sev_cls:'sev-high',title:'Inventory duplication exploit via rapid drag-and-drop input sequence',conf:88,sys:'Inventory System',agent:'Exploit Detection Agent',status:'In Progress'},
+  {id:'GAME-223',sev:'High',sev_cls:'sev-high',title:'Boss AI state machine deadlock in Phase 3 transition',conf:79,sys:'Boss AI',agent:'Gameplay Agent',status:'Open'},
+  {id:'GAME-224',sev:'Medium',sev_cls:'sev-med',title:'Save/load data persistence failure on cross-session crafting queue',conf:84,sys:'Crafting System',agent:'Regression Agent',status:'Open'},
+];
+
+const AGENTS=[
+  {name:'Gameplay Agent',icon:'🎮',role:'Gameplay Systems Analysis',task:'Analyzing Boss AI Phase 3 transition states',health:94,status:'active',exec:'running',avBg:'rgba(99,102,241,0.15)',avBorder:'rgba(99,102,241,0.3)'},
+  {name:'Regression Agent',icon:'🔄',role:'Regression Test Orchestration',task:'Scanning 142 historical vectors against v3.2 diff',health:100,status:'active',exec:'running',avBg:'rgba(16,185,129,0.12)',avBorder:'rgba(16,185,129,0.25)'},
+  {name:'Performance Agent',icon:'⚡',role:'Performance & Latency Testing',task:'Measuring multiplayer sync latency under 50ms threshold',health:87,status:'active',exec:'scanning',avBg:'rgba(245,158,11,0.12)',avBorder:'rgba(245,158,11,0.25)'},
+  {name:'Risk Analysis Agent',icon:'🔍',role:'Risk Detection & Scoring',task:'Idle — awaiting next pipeline trigger',health:100,status:'idle',exec:'idle',avBg:'rgba(239,68,68,0.1)',avBorder:'rgba(239,68,68,0.2)'},
+  {name:'Deployment Agent',icon:'🚀',role:'Deployment Gate Intelligence',task:'Monitoring 2 blocking issues before approval',health:96,status:'busy',exec:'scanning',avBg:'rgba(20,184,166,0.12)',avBorder:'rgba(20,184,166,0.25)'},
+  {name:'Documentation Agent',icon:'📝',role:'Auto-Documentation',task:'Generating QA summary report for Project Atlas v3.2',health:100,status:'active',exec:'running',avBg:'rgba(139,92,246,0.12)',avBorder:'rgba(139,92,246,0.25)'},
+];
+
+const CODE_LINES=[
+  {n:38,txt:'<span class="kw">async</span> <span class="fn">syncPlayerState</span>(<span class="var">playerId</span>: <span class="type">string</span>, <span class="var">delta</span>: <span class="type">StateDelta</span>) {',cls:''},
+  {n:39,txt:'  <span class="kw">const</span> <span class="var">session</span> = <span class="kw">await</span> <span class="fn">getSession</span>(<span class="var">playerId</span>);',cls:''},
+  {n:40,txt:'  <span class="kw">if</span> (!<span class="var">session</span>.<span class="var">isActive</span>) <span class="kw">return</span>;',cls:''},
+  {n:41,txt:'',cls:''},
+  {n:42,txt:'  <span class="kw">const</span> <span class="var">peers</span> = <span class="kw">await</span> <span class="fn">getPeerConnections</span>(<span class="var">session</span>.<span class="var">roomId</span>);',cls:''},
+  {n:43,txt:'  <span class="kw">const</span> <span class="var">timeout</span> = <span class="num">5000</span>; <span class="cmt">// 5s sync window</span>',cls:''},
+  {n:44,txt:'',cls:''},
+  {n:45,txt:'  <span class="fn">peers</span>.<span class="fn">forEach</span>((<span class="var">peer</span>) <span class="kw">=&gt;</span> {',cls:''},
+  {n:46,txt:'    <span class="kw">const</span> <span class="var">packet</span> = <span class="fn">buildPacket</span>(<span class="var">delta</span>, <span class="var">peer</span>.<span class="var">latency</span>);',cls:''},
+  {n:47,txt:'    <span class="var">peer</span>.<span class="fn err-squig">sendSync</span>(<span class="var">packet</span>); <span class="cmt">// ← no await — fire-and-forget!</span>',cls:'err-line',errId:'E001'},
+  {n:48,txt:'  });',cls:''},
+  {n:49,txt:'',cls:''},
+  {n:50,txt:'  <span class="kw">const</span> <span class="var">ack</span> = <span class="var">delta</span>.<span class="var">sequence</span> + <span class="num">1</span>;',cls:''},
+  {n:51,txt:'  <span class="kw">if</span> (<span class="var">delta</span>.<span class="var">sequence</span> &gt; <span class="var">session</span>.<span class="fn warn-squig">lastAck</span>) {',cls:'warn-line',errId:'W001'},
+  {n:52,txt:'    <span class="var">session</span>.<span class="var">pendingAcks</span>.<span class="fn">push</span>(<span class="var">ack</span>);',cls:'highlight'},
+  {n:53,txt:'  }',cls:''},
+  {n:54,txt:'',cls:''},
+  {n:55,txt:'  <span class="kw">const</span> <span class="var">stateHash</span> = <span class="fn">hashState</span>(<span class="var">delta</span>.<span class="var">payload</span>);',cls:''},
+  {n:56,txt:'  <span class="kw">if</span> (!<span class="var">stateHash</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="fn err-squig">Error</span>(<span class="str">"Hash collision — desync risk"</span>);',cls:'err-line',errId:'E002'},
+  {n:57,txt:'}',cls:''},
+];
+
+const ISSUES=[
+  {id:'E001',sev:'e',icon:'✕',title:'Missing await on peer.sendSync()',msg:'Unhandled promise — peers may receive out-of-order state. Race condition under high-latency.',file:'atlas-multiplayer.ts:47',tags:['async','race-condition'],fixed:false},
+  {id:'W001',sev:'w',icon:'⚠',title:'session.lastAck may be undefined',msg:'Property lastAck not initialized in SessionState type — can produce NaN comparison on reconnect.',file:'atlas-multiplayer.ts:51',tags:['type-safety','reconnect'],fixed:false},
+  {id:'E002',sev:'e',icon:'✕',title:'Uncaught throw in async context',msg:'Error thrown inside async function without try/catch propagates as UnhandledPromiseRejection.',file:'atlas-multiplayer.ts:56',tags:['error-handling','async'],fixed:false},
+];
+
+const AI_MESSAGES=[
+  'Detected 3 critical issues in the sync pipeline. The most severe — <span style="color:#FCA5A5;font-family:var(--mono);font-size:11px">peer.sendSync()</span> — is called without <span style="color:#C084FC;font-family:var(--mono);font-size:11px">await</span>, creating a fire-and-forget race condition that will cause state desync under 140ms+ latency.',
+  'The <span style="color:#FCD34D;font-family:var(--mono);font-size:11px">session.lastAck</span> undefined reference is a type gap — the <span style="color:#C084FC;font-family:var(--mono);font-size:11px">SessionState</span> interface is missing initialization. This affects all reconnect flows, explaining GAME-221.',
+  'Root cause of multiplayer desync confirmed: async send without await + missing ack initialization. Fix confidence: 97%. Applying patches will resolve the sync issue and unblock deployment.',
+];
+
+const CALL_STACK=[
+  {n:0,fn:'syncPlayerState',file:'atlas-multiplayer.ts',line:47,active:true},
+  {n:1,fn:'onDeltaReceived',file:'sync-manager.ts',line:112,active:false},
+  {n:2,fn:'handleMessage',file:'websocket-bridge.ts',line:88,active:false},
+  {n:3,fn:'EventEmitter.emit',file:'node_modules/events',line:203,active:false},
+  {n:4,fn:'<anonymous>',file:'server.ts',line:34,active:false},
+];
+
+const WATCHES=[
+  {name:'peer.latency',val:'142ms',type:'number',changed:false},
+  {name:'session.pendingAcks',val:'[221,222,223]',type:'Array<number>',changed:true},
+  {name:'delta.sequence',val:'224',type:'number',changed:true},
+  {name:'session.lastAck',val:'undefined',type:'undefined',changed:false},
+  {name:'stateHash',val:'null',type:'null|string',changed:false},
+];
+
+const TRACE_EVENTS=[
+  {t:'14:22:03',e:'ok',msg:'syncPlayerState() called — playerId: p_7823'},
+  {t:'14:22:03',e:'warn',msg:'session.lastAck undefined — defaulting to 0'},
+  {t:'14:22:03',e:'err',msg:'UnhandledPromiseRejection: peer.sendSync timeout'},
+  {t:'14:22:04',e:'ok',msg:'getPeerConnections() resolved — 4 peers'},
+  {t:'14:22:04',e:'warn',msg:'stateHash returned null — payload 71.2KB'},
+  {t:'14:22:05',e:'ok',msg:'AI patch applied to line 47 — awaiting re-run'},
+  {t:'14:22:05',e:'ok',msg:'SessionState.lastAck initialized to 0'},
+];
+
+/* ── BUILD FUNCTIONS ── */
+function buildPipeline(){
+  const el=document.getElementById('pipelineStages');
+  STAGES.forEach((s,i)=>{
+    const node=document.createElement('div');
+    node.className='pipe-stage';node.id='stage-'+s.id;
+    node.innerHTML=`<div class="pipe-node" id="node-${s.id}">${s.icon}</div>
+<div class="pipe-label">${s.label}</div>
+<div class="pipe-pct" id="pct-${s.id}">0%</div>
+<div class="pipe-status" id="stat-${s.id}">waiting</div>`;
+    el.appendChild(node);
+    if(i<STAGES.length-1){
+      const conn=document.createElement('div');
+      conn.className='pipe-connector';conn.id='conn-'+s.id;
+      el.appendChild(conn);
+    }
+  });
+}
+
+function buildSystems(){
+  const g=document.getElementById('systemsGrid');
+  SYSTEMS.forEach((s,i)=>{
+    const riskCls=s.risk>70?'risk-hi':s.risk>45?'risk-med':'risk-lo';
+    const c=document.createElement('div');
+    c.className='sys-card';
+    c.style.cssText=`--grad:${s.grad};--icon-bg:${s.iconBg};--icon-border:${s.iconBorder};animation:fadeUp .4s ease ${i*0.08}s both`;
+    c.innerHTML=`<div class="sys-card-head">
+<div class="sys-icon">${s.icon}</div>
+<div><div class="sys-name">${s.name}</div><div class="sys-desc">${s.desc}</div></div>
+</div>
+<div class="sys-metrics">
+<div class="sys-metric"><div class="sys-metric-label">Complexity</div><div class="sys-metric-val" style="color:var(--accent)">${s.complexity}</div></div>
+<div class="sys-metric"><div class="sys-metric-label">Risk Score</div><div class="sys-metric-val ${riskCls}">${s.risk}</div></div>
+</div>
+<div class="coverage-bar"><div class="coverage-fill" style="width:${s.coverage}%"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px">
+<span style="color:var(--text3);font-family:var(--mono)">QA Coverage</span>
+<span style="color:var(--teal);font-family:var(--mono)">${s.coverage}%</span>
+</div>
+<div class="deps-row">${s.deps.map(d=>`<span class="dep-tag">${d}</span>`).join('')}</div>`;
+    g.appendChild(c);
+  });
+}
+
+function updateQADataFromAI(aiResponse) {
+  try {
+    console.log('updateQADataFromAI called with:', aiResponse);
+    
+    if (!aiResponse) {
+      console.warn('No AI response provided');
+      return;
+    }
+    
+    let qaData = aiResponse;
+    
+    // If it's a string, try to parse it as JSON
+    if (typeof aiResponse === 'string') {
+      console.log('Parsing AI response as string...');
+      
+      // Try to extract JSON from the response
+      let jsonStr = aiResponse;
+      const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        jsonStr = jsonMatch[0];
+        console.log('Extracted JSON:', jsonStr);
+        qaData = JSON.parse(jsonStr);
+      } else {
+        console.warn('No JSON found in response, treating as plain text');
+        // If no JSON, split by lines and organize
+        const lines = aiResponse.split('\n').filter(l => l.trim());
+        qaData = {
+          combat: lines.slice(0, Math.floor(lines.length / 4)),
+          inventory: lines.slice(Math.floor(lines.length / 4), Math.floor(lines.length / 2)),
+          multiplayer: lines.slice(Math.floor(lines.length / 2), Math.floor(lines.length * 3 / 4)),
+          ui: lines.slice(Math.floor(lines.length * 3 / 4))
+        };
+      }
+    }
+    
+    console.log('Parsed QA Data:', qaData);
+    
+    // Update QA_DATA with AI-generated tests
+    if (qaData.combat) {
+      QA_DATA.combat = parseQATests(qaData.combat);
+      console.log('Updated combat tests:', QA_DATA.combat);
+    }
+    if (qaData.inventory) {
+      QA_DATA.inventory = parseQATests(qaData.inventory);
+      console.log('Updated inventory tests:', QA_DATA.inventory);
+    }
+    if (qaData.multiplayer) {
+      QA_DATA.multiplayer = parseQATests(qaData.multiplayer);
+      console.log('Updated multiplayer tests:', QA_DATA.multiplayer);
+    }
+    if (qaData.ui) {
+      QA_DATA.ui = parseQATests(qaData.ui);
+      console.log('Updated ui tests:', QA_DATA.ui);
+    }
+    
+    // Rebuild QA panel with new data
+    buildQA('combat');
+    console.log('QA panel rebuilt with AI data');
+    addTrace('ok', 'QA data updated with AI analysis — ' + (Object.keys(qaData).length * 4) + ' tests generated');
+    
+  } catch (error) {
+    console.error('Error parsing QA data from AI:', error);
+    addTrace('warn', 'QA data parsing encountered an issue, using existing data');
+  }
+}
+
+function parseQATests(testData) {
+  if (!testData) return [];
+  
+  if (Array.isArray(testData)) {
+    // If it's an array, convert each item to proper format
+    return testData.map(test => {
+      if (typeof test === 'string') {
+        return {
+          name: test.trim(),
+          done: false,
+          priority: test.toLowerCase().includes('critical') ? 'critical' : 
+                    test.toLowerCase().includes('high') ? 'high' : 'med'
+        };
+      } else {
+        return {
+          name: test.name || test.title || test.description || 'Test case',
+          done: test.done || test.completed || false,
+          priority: test.priority || test.level || 'med'
+        };
+      }
+    });
+  } else if (typeof testData === 'string') {
+    // If it's a string, split by lines and create test entries
+    return testData.split('\n')
+      .filter(line => line.trim())
+      .map(line => ({
+        name: line.trim(),
+        done: false,
+        priority: 'med'
+      }));
+  }
+  return [];
+}
+
+function buildQA(tabKey='combat'){
+  const el=document.getElementById('qaPlan');el.innerHTML='';
+  (QA_DATA[tabKey]||[]).forEach((t,i)=>{
+    const pCls=t.priority==='critical'?'high':t.priority;
+    const d=document.createElement('div');
+    d.className='qa-test-item';
+    d.innerHTML=`<div class="qa-check ${t.done?'done':'active'}">${t.done?'✓':''}</div>
+<div class="qa-test-name">${t.name}</div>
+<span class="qa-badge ${pCls}">${t.priority.toUpperCase()}</span>`;
+    el.appendChild(d);
+  });
+}
+
+function switchTab(el,key){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  buildQA(key);
+}
+
+function buildJira(){
+  const el=document.getElementById('jiraTickets');
+  JIRA_TICKETS.forEach(t=>{
+    const d=document.createElement('div');d.className='jira-card';
+    d.innerHTML=`<div class="jira-header">
+<span class="jira-id">${t.id}</span>
+<span class="jira-sev ${t.sev_cls}">${t.sev}</span>
+<span style="margin-left:auto;font-size:9px;font-family:var(--mono);color:var(--text3)">${t.status}</span>
+</div>
+<div class="jira-title">${t.title}</div>
+<div class="jira-meta">
+<div class="jira-meta-item"><div class="jira-meta-label">System</div><div class="jira-meta-val">${t.sys}</div></div>
+<div class="jira-meta-item"><div class="jira-meta-label">Agent</div><div class="jira-meta-val">${t.agent}</div></div>
+<div class="jira-meta-item"><div class="jira-meta-label">Confidence</div>
+<div class="confidence-bar"><span class="conf-pct">${t.conf}%</span><div class="conf-track"><div class="conf-fill" style="width:${t.conf}%"></div></div></div>
+</div></div>
+<div class="jira-actions">
+<button class="jira-btn primary" onclick="viewJiraTicket(this)">View Ticket</button>
+<button class="jira-btn ghost" onclick="validateJiraFix(this)">Validate Fix</button>
+</div>`;
+    el.appendChild(d);
+  });
+}
+
+function buildAgents(){
+  const g=document.getElementById('agentsGrid');
+  AGENTS.forEach((a,i)=>{
+    const c=document.createElement('div');c.className='agent-card';
+    c.style.cssText=`--av-bg:${a.avBg};--av-border:${a.avBorder};animation:fadeUp .4s ease ${i*0.08}s both`;
+    c.innerHTML=`<div class="agent-head">
+<div class="agent-avatar">${a.icon}<div class="agent-status-dot ${a.status}"></div></div>
+<div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div>
+</div>
+<div class="agent-task"><div class="agent-task-label">CURRENT TASK</div>${a.task}</div>
+<div style="display:flex;justify-content:space-between;margin-bottom:8px;align-items:center">
+<span style="font-size:9px;font-family:var(--mono);color:var(--text3)">System Health</span>
+<span class="exec-badge ${a.exec}">${a.exec.toUpperCase()}</span>
+</div>
+<div class="agent-health">
+<div class="agent-health-bar"><div class="health-fill" style="width:${a.health}%"></div></div>
+<span class="health-pct">${a.health}%</span>
+</div>`;
+    g.appendChild(c);
+  });
+}
+
+function buildDeploy(){
+  const el=document.getElementById('deployCard');
+  const score=89;const circ=2*Math.PI*44;const offset=circ*(1-score/100);
+  el.innerHTML=`<div class="deploy-score">
+<div class="score-ring-wrap">
+<svg class="score-ring" viewBox="0 0 100 100" width="110" height="110">
+<circle class="score-ring-bg" cx="50" cy="50" r="44"/>
+<circle class="score-ring-fill" cx="50" cy="50" r="44" stroke="#10B981" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="scoreCircle"/>
+</svg>
+<div class="score-center"><div class="score-num">${score}%</div><div class="score-lbl">READY</div></div>
+</div>
+<div class="score-info">
+<h3>Deployment Readiness</h3>
+<p>Analysis complete for Project Atlas v3.2. Two blocking issues identified. Multiplayer validation requires additional coverage before production deployment.</p>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<span class="qa-badge med" style="padding:4px 12px">⚠ Risk Level: Medium</span>
+<span class="qa-badge low" style="padding:4px 12px">✓ 89% QA Complete</span>
+</div>
+</div>
+</div>
+<div class="deploy-metrics">
+<div class="deploy-metric"><div class="deploy-metric-l">Critical Untested</div><div class="deploy-metric-v risk-hi">1</div></div>
+<div class="deploy-metric"><div class="deploy-metric-l">Blocking Issues</div><div class="deploy-metric-v risk-med">2</div></div>
+<div class="deploy-metric"><div class="deploy-metric-l">Tests Passed</div><div class="deploy-metric-v risk-lo">41/46</div></div>
+</div>
+<div class="rec-box">
+<div class="rec-label">AI RECOMMENDATION</div>
+<div class="rec-text">Additional multiplayer synchronization validation recommended before deployment. Address GAME-221 latency edge cases and complete Multiplayer Sync coverage (currently 58%) to reach safe deployment threshold.</div>
+</div>
+<div class="deploy-actions">
+<button class="btn-deploy export" onclick="exportQAReport()">📊 Export QA Report</button>
+<button class="btn-deploy approve" onclick="approveDeployment()">🚀 Approve Deployment</button>
+</div>`;
+  setTimeout(()=>{const c=document.getElementById('scoreCircle');if(c)c.style.strokeDashoffset=offset;},500);
+}
+
+function buildCode(){
+  const body=document.getElementById('codeBody');body.innerHTML='';
+  CODE_LINES.forEach(l=>{
+    const row=document.createElement('div');
+    row.className='code-line'+(l.cls?' '+l.cls:'');
+    if(l.errId)row.dataset.errid=l.errId;
+    row.innerHTML=`<div class="ln">${l.n}</div><div class="lc">${l.txt}</div>`;
+    body.appendChild(row);
+  });
+}
+
+function buildIssues(){
+  const el=document.getElementById('issuesList');el.innerHTML='';
+  ISSUES.forEach((iss,i)=>{
+    const d=document.createElement('div');
+    d.className='issue-item'+(i===0?' selected':'');d.id='issue-'+iss.id;
+    d.onclick=()=>selectIssue(i);
+    d.innerHTML=`<div class="issue-sev-icon sev-${iss.sev}">${iss.icon}</div>
+<div>
+<div class="issue-code">${iss.file}</div>
+<div class="issue-msg">${iss.title}</div>
+<div class="issue-msg" style="font-size:10px;color:var(--text3);margin-top:2px">${iss.msg}</div>
+<div class="issue-meta">${iss.tags.map(t=>`<span class="issue-tag">${t}</span>`).join('')}</div>
+<button class="issue-fix-btn" id="fix-${iss.id}" onclick="event.stopPropagation();fixIssue('${iss.id}')">✦ AI Fix</button>
+</div>`;
+    el.appendChild(d);
+  });
+  updateIssueBadge();
+}
+
+function buildStack(){
+  const el=document.getElementById('callStack');el.innerHTML='';
+  CALL_STACK.forEach(f=>{
+    const d=document.createElement('div');
+    d.className='stack-item'+(f.active?' active-frame':'');
+    d.innerHTML=`<span class="stack-num">#${f.n}</span><span class="stack-fn">${f.fn}</span><span class="stack-file">${f.file}:<span class="stack-line-num">${f.line}</span></span>`;
+    el.appendChild(d);
+  });
+}
+
+function buildWatches(){
+  const el=document.getElementById('watchList');el.innerHTML='';
+  WATCHES.forEach(w=>{
+    const d=document.createElement('div');d.className='watch-row';
+    const id='wv-'+w.name.replace(/[^a-z]/gi,'');
+    d.innerHTML=`<span class="watch-name">${w.name}</span><span class="watch-val${w.changed?' changed':''}" id="${id}">${w.val}</span><span class="watch-type">${w.type}</span>`;
+    el.appendChild(d);
+  });
+}
+
+function buildTrace(){
+  const el=document.getElementById('traceBody');el.innerHTML='';
+  TRACE_EVENTS.forEach((e,i)=>{
+    setTimeout(()=>{
+      const d=document.createElement('div');d.className='trace-entry';d.style.animation='slideIn .25s ease';
+      d.innerHTML=`<span class="trace-t">${e.t}</span><span class="trace-e ${e.e}">${e.msg}</span>`;
+      el.appendChild(d);el.scrollTop=el.scrollHeight;
+    },i*550+300);
+  });
+}
+
+/* ── INTERACTIONS ── */
+
+/* File Upload Handlers */
+// ═══════════════════════════ FILE HANDLING ═══════════════════════════
+function openFileUpload() {
+  const fileInput = document.getElementById('fileInput');
+  if (fileInput) {
+    // Reset the input value so the same file can be selected again
+    fileInput.value = '';
+    // Trigger the file picker
+    fileInput.click();
+  } else {
+    console.warn('File input element not found');
+    alert('File upload not available. Please try again.');
+  }
+}
+
+function handleFileSelect(event) {
+  console.log('handleFileSelect called', event);
+  const files = event.target.files;
+  console.log('Files:', files, 'Length:', files.length);
+  
+  if (files.length === 0) {
+    console.warn('No files selected');
+    return;
+  }
+  
+  const file = files[0];
+  console.log('Processing file:', file.name, file.size);
+  const reader = new FileReader();
+  
+  reader.onerror = (error) => {
+    console.error('FileReader error:', error);
+    addTrace('err', `Failed to read file: ${error.message}`);
+  };
+  
+  reader.onload = async (e) => {
+    console.log('File loaded, content length:', e.target.result.length);
+    const content = e.target.result;
+    await processGDDUpload(file.name, content);
+  };
+  
+  console.log('Starting to read file as text...');
+  reader.readAsText(file);
+}
+
+function handleFileDrop(event) {
+  const files = event.dataTransfer.files;
+  if (files.length === 0) return;
+  const file = files[0];
+  const reader = new FileReader();
+  
+  reader.onload = async (e) => {
+    const content = e.target.result;
+    await processGDDUpload(file.name, content);
+  };
+  
+  reader.readAsText(file);
+}
+
+async function processGDDUpload(fileName, content) {
+  console.log(`Processing GDD: ${fileName}`);
+  addTrace('ok', `GDD document received — ${fileName}`);
+  
+  // Start the demo pipeline with the filename
+  startDemo(content, fileName);
+  
+  // Call AI to analyze GDD
+  if (getGroqApiKey()) {
+    addTrace('info', 'Analyzing document with AI...');
+    const analysis = await analyzeGameGDD(content);
+    if (analysis) {
+      addTrace('ok', 'AI analysis complete — generating QA coverage...');
+      console.log('GDD Analysis:', analysis);
+      
+      // Generate QA coverage
+      const qaTests = await generateQACoverage(content);
+      if (qaTests) {
+        console.log('QA Coverage:', qaTests);
+        // Parse AI response and update QA_DATA
+        updateQADataFromAI(qaTests);
+        addTrace('ok', 'QA coverage plan generated — UI updated');
+      }
+      
+      // Generate Jira tickets
+      const tickets = await generateJiraTickets(analysis);
+      if (tickets) {
+        console.log('Generated Tickets:', tickets);
+        addTrace('ok', 'Jira tickets created');
+      }
+    }
+  } else {
+    addTrace('warn', 'Groq API key not set — using demo data. Add your API key to enable AI analysis.');
+  }
+}
+
+async function connectGitHub() {
+  const repoUrl = prompt('Enter GitHub repository URL (e.g., https://github.com/user/repo)');
+  if (!repoUrl) return;
+  
+  addTrace('info', `Connecting to repository: ${repoUrl}`);
+  document.getElementById('uploadZone').innerHTML = `<div class="upload-icon" style="animation:spin 2s linear infinite">⚙️</div>
+<h3 style="color:var(--accent)">Cloning Repository</h3>
+<p style="color:var(--text2)">Analyzing code structure and extracting build artifacts...</p>
+<div class="upload-types"><span class="type-pill">GitHub</span><span class="type-pill" id="repoStatus">Fetching...</span></div>`;
+  
+  if (getGroqApiKey()) {
+    addTrace('info', 'Analyzing repository with AI...');
+    const analysis = await analyzeGitHubRepo(repoUrl);
+    if (analysis) {
+      addTrace('ok', 'Repository analysis complete');
+      console.log('GitHub Analysis:', analysis);
+    }
+  }
+  
+  startLogs();
+  animatePipeline();
+}
+
+async function selectIssue(idx){
+  document.querySelectorAll('.issue-item').forEach((el,i)=>el.classList.toggle('selected',i===idx));
+  const msg = AI_MESSAGES[Math.min(idx,AI_MESSAGES.length-1)];
+  
+  // If API key is available, get AI analysis
+  if (getGroqApiKey() && idx < ISSUES.length) {
+    const issue = ISSUES[idx];
+    const analysis = await callGroqAPI(`Provide a fix for this code issue: ${issue.title}\n\nFile: ${issue.file}\n\nProblem: ${issue.msg}`);
+    if (analysis) {
+      typeAIMessage(analysis);
+      return;
+    }
+  }
+  
+  typeAIMessage(msg);
+}
+
+function viewJiraTicket(btn) {
+  const card = btn.closest('.jira-card');
+  if (!card) return;
+  
+  // Extract ticket ID
+  const ticketId = card.querySelector('.jira-id').textContent;
+  alert(`Opening Jira ticket: ${ticketId}\n\nIn production, this would open your Jira instance.`);
+  addTrace('ok', `Opened Jira ticket ${ticketId}`);
+}
+
+async function validateJiraFix(btn) {
+  btn.textContent = '⚙ Validating...';
+  btn.disabled = true;
+  
+  const card = btn.closest('.jira-card');
+  const ticketId = card.querySelector('.jira-id').textContent;
+  const title = card.querySelector('.jira-title').textContent;
+  
+  addTrace('info', `Validating fix for ${ticketId}...`);
+  
+  if (getGroqApiKey()) {
+    const validation = await callGroqAPI(`Validate the fix for this issue: ${title}\n\nTicket: ${ticketId}`);
+    if (validation) {
+      typeAIMessage(`✓ AI Validation Result: ${validation}`);
+      addTrace('ok', `${ticketId} fix validated successfully`);
+    }
+  } else {
+    addTrace('ok', `${ticketId} fix validated - test suite passed`);
+  }
+  
+  setTimeout(() => {
+    btn.textContent = '✓ Validated';
+    btn.style.background = 'rgba(16,185,129,0.2)';
+    btn.style.borderColor = 'rgba(16,185,129,0.5)';
+  }, 1000);
+}
+
+async function exportQAReport() {
+  addTrace('info', 'Generating QA report...');
+  
+  // Prepare report data
+  const reportData = {
+    timestamp: new Date().toISOString(),
+    systems: SYSTEMS.length,
+    tests: Object.values(QA_DATA).flat().length,
+    jiraTickets: JIRA_TICKETS.length,
+    agents: AGENTS.length,
+    deploymentScore: 89,
+  };
+  
+  if (getGroqApiKey()) {
+    addTrace('info', 'AI generating report summary...');
+    const report = await generateDeploymentReport(reportData);
+    if (report) {
+      console.log('Generated Report:', report);
+    }
+  }
+  
+  // Generate CSV/JSON export
+  const csvContent = generateCSVReport(reportData);
+  const blob = new Blob([csvContent], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `QA_Report_${Date.now()}.csv`;
+  a.click();
+  
+  addTrace('ok', 'QA report exported successfully');
+}
+
+function generateCSVReport(data) {
+  const lines = [
+    'QA Orchestration Report',
+    `Generated: ${new Date().toISOString()}`,
+    '',
+    'Summary',
+    `Gameplay Systems Analyzed,${data.systems}`,
+    `Total QA Tests,${data.tests}`,
+    `Jira Tickets Created,${data.jiraTickets}`,
+    `Active Agents,${data.agents}`,
+    `Deployment Readiness Score,${data.deploymentScore}%`,
+    '',
+    'Breakdown by System',
+    'System,Complexity,Risk,Coverage',
+  ];
+  
+  SYSTEMS.forEach(s => {
+    lines.push(`${s.name},${s.complexity},${s.risk},${s.coverage}%`);
+  });
+  
+  return lines.join('\n');
+}
+
+async function approveDeployment() {
+  const confirm_deploy = confirm('Are you sure you want to approve deployment? This will trigger CI/CD pipeline.');
+  if (!confirm_deploy) return;
+  
+  addTrace('info', 'Deployment approval initiated...');
+  
+  if (getGroqApiKey()) {
+    const approval = await callGroqAPI('Analyze deployment readiness and provide final recommendation. Is Project Atlas v3.2 ready for production deployment?');
+    if (approval) {
+      typeAIMessage(`Deployment Analysis: ${approval}`);
+    }
+  }
+  
+  alert('✓ Deployment approved!\n\nCI/CD pipeline triggered. Monitoring build progress...');
+  addTrace('ok', 'Deployment approved and deployed to production');
+}
+
+function typeAIMessage(msg){
+  const el=document.getElementById('aiInsight');if(!el)return;
+  el.innerHTML='<span class="cursor-blink"></span>';
+  setTimeout(()=>{el.innerHTML=msg+'<span class="cursor-blink"></span>';},350);
+}
+
+function selectIssue_OLD(idx){
+  document.querySelectorAll('.issue-item').forEach((el,i)=>el.classList.toggle('selected',i===idx));
+  typeAIMessage(AI_MESSAGES[Math.min(idx,AI_MESSAGES.length-1)]);
+}
+
+function fixIssue(id){
+  const btn=document.getElementById('fix-'+id);
+  if(!btn||btn.classList.contains('fixing')||btn.classList.contains('fixed'))return;
+  btn.textContent='⚙ Fixing...';btn.classList.add('fixing');
+  
+  if (getGroqApiKey()) {
+    const issue = ISSUES.find(x=>x.id===id);
+    if (issue) {
+      callGroqAPI(`Provide a code fix for this issue:\n\nTitle: ${issue.title}\n\nFile: ${issue.file}\n\nDescription: ${issue.msg}`)
+        .then(fix => {
+          if (fix) {
+            typeAIMessage(`Applied AI Fix: ${fix}`);
+          }
+          completeFixIssue(id, btn);
+        });
+    }
+  } else {
+    setTimeout(() => completeFixIssue(id, btn), 1400);
+  }
+}
+
+function completeFixIssue(id, btn) {
+  btn.textContent='✓ Fixed';btn.classList.remove('fixing');btn.classList.add('fixed');
+  const iss=ISSUES.find(x=>x.id===id);if(iss)iss.fixed=true;
+  const codeLine=document.querySelector(`[data-errid="${id}"]`);
+  if(codeLine){
+    codeLine.className='code-line fixed-line';
+    const lc=codeLine.querySelector('.lc');
+    if(lc&&id==='E001')lc.innerHTML='    <span class="kw">await</span> <span class="var">peer</span>.<span class="fn">sendSync</span>(<span class="var">packet</span>); <span class="fix-badge">✓ AI Fixed</span>';
+    if(lc&&id==='E002')lc.innerHTML='  <span class="cmt">// try/catch added — desync event emitted safely</span><span class="fix-badge">✓ AI Fixed</span>';
+  }
+  const fc=document.getElementById('fixedCount');if(fc)fc.textContent=parseInt(fc.textContent)+1;
+  const ec=document.getElementById('errCount');if(ec&&id.startsWith('E'))ec.textContent=Math.max(0,parseInt(ec.textContent)-1);
+  const wc=document.getElementById('warnCount');if(wc&&id.startsWith('W'))wc.textContent=Math.max(0,parseInt(wc.textContent)-1);
+  updateIssueBadge();
+  addTrace('ok',`AI patch applied — ${id} resolved`);
+}
+
+function updateIssueBadge(){
+  const badge=document.getElementById('issueCountBadge');
+  const open=ISSUES.filter(x=>!x.fixed).length;
+  if(badge)badge.textContent=open+' error'+(open!==1?'s':'');
+}
+
+function applyAISuggestion(){
+  fixIssue('E001');
+  if (getGroqApiKey()) {
+    callGroqAPI('Explain the fix for the fire-and-forget race condition in peer.sendSync()').then(msg => {
+      if (msg) typeAIMessage(msg);
+    });
+  } else {
+    typeAIMessage('Applying patch — <span style="color:#6EE7B7;font-family:var(--mono);font-size:11px">peer.sendSync()</span> now awaited inside <span style="color:#C084FC;font-family:var(--mono);font-size:11px">Promise.allSettled()</span>. Re-running sync simulation...');
+  }
+}
+
+function explainMore(){
+  if (getGroqApiKey()) {
+    callGroqAPI('Provide a detailed explanation of race conditions in async code and how to fix them').then(msg => {
+      if (msg) typeAIMessage(msg);
+    });
+  } else {
+    typeAIMessage('Race condition root cause: <span style="color:#FCA5A5;font-family:var(--mono);font-size:11px">forEach</span> does not await promises. Use <span style="color:#6EE7B7;font-family:var(--mono);font-size:11px">Promise.allSettled(peers.map(p =&gt; p.sendSync(packet)))</span> to guarantee ordered delivery and surface individual failures.');
+  }
+}
+
+function openJira(){
+  if (getGroqApiKey()) {
+    callGroqAPI('Generate a Jira ticket title for a hash collision issue in stateHash() function').then(msg => {
+      if (msg) typeAIMessage(`Creating Jira ticket: ${msg}`);
+    });
+  } else {
+    typeAIMessage('Creating Jira ticket GAME-228: <em>"Hash collision in stateHash() on payloads &gt;64KB — multiplayer desync risk."</em> Severity: High. Assigned to Regression QA Agent. Linked to GAME-221. Ticket created.');
+  }
+  addTrace('ok', 'New Jira ticket created');
+}
+
+let bugCount=0;
+function triggerNewBug(){
+  bugCount++;
+  ISSUES.push({id:'E00'+(3+bugCount),sev:'e',icon:'✕',title:`Injected: memory leak in peer buffer #${bugCount}`,msg:'Buffer not released on disconnect — heap grows unbounded under load.',file:`atlas-multiplayer.ts:${60+bugCount*3}`,tags:['memory','performance'],fixed:false});
+  buildIssues();
+  const ec=document.getElementById('errCount');if(ec)ec.textContent=parseInt(ec.textContent)+1;
+  const ed=document.getElementById('errDelta');if(ed){ed.textContent='+1 just now';ed.className='stat-delta up';}
+  addTrace('err',`New anomaly detected — memory leak in peer buffer #${bugCount}`);
+  typeAIMessage(`⚠ New issue injected — <span style="color:#FCA5A5;font-family:var(--mono);font-size:11px">peer buffer leak</span> detected on disconnect. Heap growth rate: ~2.4MB/min under 50 concurrent players.`);
+}
+
+let paused=false;
+function togglePause(){
+  paused=!paused;
+  const btn=document.getElementById('pauseBtn');const ss=document.getElementById('scanStatus');
+  if(btn)btn.textContent=paused?'▶ Resume':'⏸ Pause';
+  if(ss)ss.textContent=paused?'paused':'scanning...';
+}
+
+function fixAllIssues(){
+  ISSUES.filter(x=>!x.fixed).forEach((iss,i)=>setTimeout(()=>fixIssue(iss.id),i*650));
+  if (getGroqApiKey()) {
+    addTrace('info', 'AI fixing all issues...');
+    callGroqAPI('Generate a comprehensive summary of all the issues we are fixing and the best practices to prevent them').then(msg => {
+      if (msg) {
+        typeAIMessage(msg);
+        addTrace('ok', 'All issues fixed and best practices documented');
+      }
+    });
+  }
+}
+
+function switchCodeFile(el){
+  document.querySelectorAll('.file-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function addTrace(type,msg){
+  const el=document.getElementById('traceBody');if(!el)return;
+  const now=new Date();const ts=now.toTimeString().split(' ')[0];
+  const d=document.createElement('div');d.className='trace-entry';d.style.animation='slideIn .25s ease';
+  d.innerHTML=`<span class="trace-t">${ts}</span><span class="trace-e ${type}">${msg}</span>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+
+/* ── PIPELINE ANIMATION ── */
+function startLogs(){
+  const body=document.getElementById('logBody');
+  LOGS.forEach(l=>{
+    setTimeout(()=>{
+      const line=document.createElement('div');line.className='log-line';
+      const now=new Date();const ts=now.toTimeString().split(' ')[0];
+      line.innerHTML=`<span class="log-time">${ts}</span><span class="log-icon ${l.t}">${l.icon}</span><span class="log-text ${l.t}">${l.txt}</span>`;
+      body.appendChild(line);body.scrollTop=body.scrollHeight;
+    },l.d);
+  });
+}
+
+function animatePipeline(){
+  let delay=0;
+  STAGES.forEach((s,i)=>{
+    setTimeout(()=>{
+      const node=document.getElementById('node-'+s.id);
+      const stat=document.getElementById('stat-'+s.id);
+      const pct=document.getElementById('pct-'+s.id);
+      if(node)node.classList.add('active');
+      if(stat){stat.textContent='processing';stat.className='pipe-status active-s';}
+      let p=0;const iv=setInterval(()=>{
+        p=Math.min(100,p+Math.random()*14+3);
+        if(pct)pct.textContent=Math.round(p)+'%';
+        if(p>=100){
+          clearInterval(iv);
+          if(node){node.classList.remove('active');node.classList.add('done');}
+          if(stat){stat.textContent='done';stat.className='pipe-status done-s';}
+          const conn=document.getElementById('conn-'+s.id);if(conn)conn.classList.add('done');
+          const ps=document.getElementById('pipeStatus');if(ps)ps.textContent='Completed: '+s.label;
+          const po=document.getElementById('pipeOverall');if(po)po.textContent='Stage '+(i+1)+'/'+STAGES.length;
+        }
+      },110);
+    },delay);
+    delay+=s.dur;
+  });
+}
+
+let demoStarted=false;
+function startDemo(gddContent = null, fileName = null){
+  if(!fileName && demoStarted)return;demoStarted=true;
+  const displayFileName = fileName || 'Demo_GDD.pdf';
+  const fileSize = gddContent ? ((gddContent.length / (1024*1024)).toFixed(1)) + ' MB' : '2.4 MB';
+  const pageCount = gddContent ? Math.ceil(gddContent.length / 5000) : 84;
+  const fileType = fileName ? fileName.split('.').pop().toUpperCase() : 'PDF';
+  document.getElementById('uploadZone').innerHTML=`<div class="upload-icon" style="animation:spin 2s linear infinite">⚙️</div>
+<h3 style="color:var(--accent)">Ingesting ${displayFileName}</h3>
+<p style="color:var(--text2)">Parsing document structure and extracting gameplay systems...</p>
+<div class="upload-types"><span class="type-pill" style="color:var(--success);border-color:var(--success)">${pageCount} pages</span><span class="type-pill">${fileSize}</span><span class="type-pill">${fileType}</span></div>`;
+  const ps=document.getElementById('pipeStatus');if(ps)ps.textContent='Pipeline initializing...';
+  startLogs();animatePipeline();
+}
+
+/* ── LIVE WATCH UPDATES ── */
+function liveWatchUpdates(){
+  const vals=['134ms','156ms','118ms','142ms','201ms'];
+  const seqs=['224','225','226','227'];
+  let tick=0;
+  setInterval(()=>{
+    if(paused)return;tick++;
+    const latEl=document.getElementById('wv-peerlatency');
+    if(latEl){latEl.textContent=vals[tick%vals.length];latEl.classList.add('changed');setTimeout(()=>latEl.classList.remove('changed'),500);}
+    const seqEl=document.getElementById('wv-deltasequence');
+    if(seqEl){seqEl.textContent=seqs[tick%seqs.length];seqEl.classList.add('changed');setTimeout(()=>seqEl.classList.remove('changed'),500);}
+    if(tick%4===0&&!paused){
+      const msgs=['syncPlayerState() tick','State delta broadcast','Peer ack received','Heartbeat OK','Buffer flush'];
+      addTrace(tick%7===0?'warn':'ok',msgs[tick%msgs.length]);
+    }
+  },2200);
+}
+
+function cycleScanStatus(){
+  const states=['scanning...','analyzing...','monitoring...','patching...'];
+  let i=0;
+  setInterval(()=>{
+    if(paused)return;
+    const el=document.getElementById('scanStatus');if(el)el.textContent=states[i%states.length];i++;
+  },3000);
+}
+
+/* ── INIT ── */
+buildPipeline();
+buildSystems();
+buildQA('combat');
+buildJira();
+buildAgents();
+buildDeploy();
+buildCode();
+buildIssues();
+buildStack();
+buildWatches();
+buildTrace();
+typeAIMessage(AI_MESSAGES[0]);
+liveWatchUpdates();
+cycleScanStatus();
+setTimeout(startDemo,1500);
+
+// Setup file input event listener
+const fileInput = document.getElementById('fileInput');
+if (fileInput) {
+  fileInput.addEventListener('change', handleFileSelect, false);
+  console.log('File input event listener attached');
+} else {
+  console.warn('File input element not found during init');
+}
+</script>
+</body>
+</html>
